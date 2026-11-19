@@ -82,6 +82,19 @@ class MarkdownServiceTest {
 	}
 
 	@Test
+	void parseMarkdownAndRenderHtmlWithDarkModeDelegates(@TempDir Path tempDir) {
+		Resource documentResource = LocalFileSystemResource.of(tempDir.resolve("example.md"));
+
+		String html = this.service.parseMarkdownAndRenderHtml("# Title", documentResource, true);
+		this.service.parseMarkdownAndRenderHtml("# Title", documentResource, false);
+
+		assertNotNull(html);
+		assertFalse(html.isBlank());
+		verify(this.delegate).parseMarkdownAndRenderHtml("# Title", documentResource, true);
+		verify(this.delegate).parseMarkdownAndRenderHtml("# Title", documentResource, false);
+	}
+
+	@Test
 	void renderHtmlDelegates() {
 		Document document = this.delegate.parseMarkdown("# Title");
 

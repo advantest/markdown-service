@@ -5,6 +5,7 @@
 package com.advantest.markdown.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -475,4 +476,16 @@ class MarkdownServiceBuilderTest {
 		assertThrows(IllegalArgumentException.class, () -> builder.withUriReachabilityCheck(null));
 	}
 
+	@Test
+	void darkModeRendersPlantUmlDiagramsWithDarkBackground() {
+		String markdown = "```plantuml\n@startuml\nAlice -> Bob : Hello\n@enduml\n```\n";
+		try (MarkdownService service = new MarkdownService()) {
+			String dark = service.parseMarkdownAndRenderHtml(markdown, UnresolvedResource.UNKNOWN_DOCUMENT, true);
+			String light = service.parseMarkdownAndRenderHtml(markdown, UnresolvedResource.UNKNOWN_DOCUMENT, false);
+
+			assertTrue(dark.contains("background: #1B1B1B;"), dark);
+			assertFalse(dark.contains("background: #FFFFFF;"), dark);
+			assertTrue(light.contains("background: #FFFFFF;"), light);
+		}
+	}
 }

@@ -271,6 +271,7 @@ class MarkdownServiceCloseTest {
 				() -> service.renderHtml(document),
 				() -> service.parseMarkdownAndRenderHtml("# One\n"),
 				() -> service.parseMarkdownAndRenderHtml("# One\n", resource),
+				() -> service.parseMarkdownAndRenderHtml("# One\n", resource, true),
 				() -> service.validateMarkdown(document),
 				() -> service.validateMarkdown("# One\n"),
 				() -> service.validateMarkdown("# One\n", resource),
