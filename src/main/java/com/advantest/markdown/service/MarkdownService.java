@@ -620,6 +620,26 @@ public class MarkdownService implements AutoCloseable {
 	}
 
 	/**
+	 * Convenience method for parsing Markdown source code that came from the given resource
+	 * and then translating it to HTML, optionally in dark mode, in which PlantUML diagrams
+	 * are rendered with PlantUML's dark theme.
+	 * 
+	 * @param markdownSourceCode the Markdown source code to be parsed and translated to HTML
+	 * @param documentResource the resource the source code came from, must not be <code>null</code>,
+	 *                         pass {@link UnresolvedResource#UNKNOWN_DOCUMENT} if it is unknown
+	 * @param darkMode <code>true</code> to render for a dark background, <code>false</code> for a light one
+	 * @return the resulting HTML source code
+	 * @throws IllegalArgumentException if the given resource is <code>null</code>
+	 * @see MarkdownParserAndHtmlRenderer#parseMarkdownAndRenderHtml(String, Resource, boolean)
+	 * @throws IllegalStateException if the service was closed
+	 */
+	public String parseMarkdownAndRenderHtml(String markdownSourceCode, Resource documentResource,
+			boolean darkMode) {
+		requireOpen();
+		return this.parserAndRenderer.parseMarkdownAndRenderHtml(markdownSourceCode, documentResource, darkMode);
+	}
+
+	/**
 	 * Checks the given parsed Markdown document and reports the problems found in it, e.g. links
 	 * that cannot be resolved.
 	 * 
